@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="DevSecops-Efcore/DevSecops-Efcore.csproj" />
+  <Project Path="Domain/Domain.csproj" />
+  <Project Path="Infrastructure.Efcore.DAL/Infrastructure.Efcore.DAL.csproj" />
+</Solution>

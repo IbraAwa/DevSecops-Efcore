@@ -1,0 +1,6 @@
+@DevSecops_Efcore_HostAddress = http://localhost:5224
+
+GET {{DevSecops_Efcore_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
