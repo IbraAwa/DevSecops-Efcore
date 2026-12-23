@@ -65,19 +65,23 @@ namespace Infrastructure.Efcore.DAL.Migrations
                         .HasColumnType("int");
 
                     b.Property<decimal>("Price")
-                        .HasColumnType("DECIMAL(15, 3)")
-                        .HasColumnName("BK_Price");
+                        .HasPrecision(15, 3)
+                        .HasColumnType("decimal(15,3)");
 
                     b.Property<string>("Title")
                         .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("nvarchar(100)");
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("AuthorId");
+                    b.HasIndex("AuthorId", "Title")
+                        .IsUnique();
 
-                    b.ToTable("DA-Books");
+                    b.ToTable("FA-Books", null, t =>
+                        {
+                            t.HasCheckConstraint("CK_Books_Price", "Price >= 0");
+                        });
                 });
 
             modelBuilder.Entity("Domain.Category", b =>
@@ -117,7 +121,7 @@ namespace Infrastructure.Efcore.DAL.Migrations
                     b.HasOne("Domain.Author", "Author")
                         .WithMany("Books")
                         .HasForeignKey("AuthorId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.Navigation("Author");

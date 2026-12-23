@@ -16,4 +16,12 @@ public class BibliothequeDbContext : DbContext
     {
             
     }
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        base.OnModelCreating(modelBuilder);
+        // regarde dans l'assembly courant (dans l'assembly ou il y'a BibliothequeDbContext)
+        // et applique ems fichier de configuration (fichier qui implémente IEntityTypeConfiguration)
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(BibliothequeDbContext).Assembly);
+    }
 }
