@@ -23,13 +23,13 @@ namespace Infrastructure.Efcore.DAL.Migrations
 
             modelBuilder.Entity("BookCategory", b =>
                 {
-                    b.Property<int>("BooksId")
+                    b.Property<int>("BookId")
                         .HasColumnType("int");
 
                     b.Property<int>("CategoriesId")
                         .HasColumnType("int");
 
-                    b.HasKey("BooksId", "CategoriesId");
+                    b.HasKey("BookId", "CategoriesId");
 
                     b.HasIndex("CategoriesId");
 
@@ -46,7 +46,8 @@ namespace Infrastructure.Efcore.DAL.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
 
                     b.HasKey("Id");
 
@@ -94,9 +95,13 @@ namespace Infrastructure.Efcore.DAL.Migrations
 
                     b.Property<string>("Name")
                         .IsRequired()
-                        .HasColumnType("nvarchar(max)");
+                        .HasMaxLength(50)
+                        .HasColumnType("nvarchar(50)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Name")
+                        .IsUnique();
 
                     b.ToTable("Categories");
                 });
@@ -105,7 +110,7 @@ namespace Infrastructure.Efcore.DAL.Migrations
                 {
                     b.HasOne("Domain.Book", null)
                         .WithMany()
-                        .HasForeignKey("BooksId")
+                        .HasForeignKey("BookId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 

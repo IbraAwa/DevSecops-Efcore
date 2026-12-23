@@ -30,8 +30,11 @@ internal class BookConfiguration : IEntityTypeConfiguration<Book>
                .HasForeignKey(book => book.AuthorId)
                .OnDelete(DeleteBehavior.Restrict);
 
+        // many-to-many "unidirectionnel" : Category n'a plus de collection Books,
+        // donc WithMany() SANS lambda. Sans cette ligne, EF voit juste
+        // Book.Categories et en déduit un one-to-many (BookId dans Categories)
         builder.HasMany(book => book.Categories)
-               .WithMany(category => category.Books);
-               //.UsingEntity(builder => builder.ToTable("bookAvecCategory");
+               .WithMany();
+               //.UsingEntity(builder => builder.ToTable("bookAvecCategory"));
     }
 }
